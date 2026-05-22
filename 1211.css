@@ -1,0 +1,619 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 页面基础样式 */
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 容器样式 */
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* 页面标题 */
+h1 {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    font-size: 32px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* 三列等高布局 */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px 1fr;
+    gap: 25px;
+}
+
+/* 列容器 */
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 区块样式 */
+.section {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 区块标题 */
+.section-title {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #667eea;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.section-title::before {
+    content: '';
+    width: 5px;
+    height: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin-right: 10px;
+    border-radius: 3px;
+}
+
+/* 搜索栏样式 */
+.search-bar {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* 按钮组 */
+.btn-group {
+    display: flex;
+    gap: 4%;
+}
+
+/* 新注册按钮 - 金色在左边 */
+.register-btn {
+    width: 48%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    transition: all 0.2s;
+}
+
+.register-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+}
+
+/* 搜索按钮 - 原有紫色在右边 */
+.search-btn {
+    width: 48%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transition: all 0.2s;
+}
+
+.search-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* 兑换区域网格 */
+.exchange-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    flex: 1;
+    align-content: flex-start;
+}
+
+/* 货币卡片 */
+.currency-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.currency-card:hover {
+    transform: translateY(-2px);
+}
+
+/* 国旗显示 */
+.currency-flag {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* 中文货币名称 */
+.currency-name-cn {
+    font-size: 14px;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+/* 英文货币名称 */
+.currency-name-en {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+/* 汇率输入区域 */
+.exchange-rate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.exchange-rate span {
+    font-size: 13px;
+    color: #666;
+}
+
+.exchange-rate input {
+    width: 80px;
+    padding: 7px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* 金额输入框 */
+.amount-input {
+    width: 100%;
+    padding: 9px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* 结果显示框（可点击打印小票） */
+.result-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.result-box:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.result-box::after {
+    content: '📄';
+    font-size: 14px;
+}
+
+/* 提示文字 */
+.result-hint {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+}
+
+/* 客户信息容器 */
+.customer-info-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 客户信息内容 */
+.customer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+}
+
+/* 信息项 */
+.info-item {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.info-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.info-value {
+    font-size: 15px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* VIP徽章 */
+.vip-badge {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+/* 客户头像 */
+.customer-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* 证件图片区域 */
+.document-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.doc-image-box {
+    background: #e5e7eb;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.doc-image-box:hover {
+    background: #d1d5db;
+}
+
+.doc-icon {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.doc-label {
+    font-size: 12px;
+    color: #666;
+}
+
+/* 审查状态 */
+.review-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-approved {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* 审查项目区域 */
+.review-section {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.review-item:last-child {
+    margin-bottom: 0;
+}
+
+.review-label {
+    font-size: 13px;
+    color: #555;
+}
+
+.review-status-badge {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 10px;
+}
+
+/* 小票弹窗遮罩 */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+/* 弹窗内容 */
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 420px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 小票容器 */
+.receipt-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ccc;
+}
+
+.receipt-header h3 {
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.receipt-header p {
+    font-size: 10px;
+    color: #666;
+}
+
+.receipt-body {
+    margin-bottom: 10px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.receipt-row .label {
+    color: #666;
+}
+
+.receipt-row .value {
+    font-weight: bold;
+}
+
+.receipt-exchange {
+    border-top: 1px dashed #ccc;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.receipt-exchange .title {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.receipt-total {
+    border-top: 2px solid #333;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.receipt-total .amount {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+    font-size: 10px;
+    color: #888;
+}
+
+/* 弹窗按钮组 */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.close-btn, .print-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.close-btn {
+    background: #e5e7eb;
+    color: #333;
+}
+
+.close-btn:hover {
+    background: #d1d5db;
+}
+
+.print-btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.print-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+/* 响应式设计 - 中等屏幕 */
+@media (max-width: 1200px) {
+    .main-layout {
+        grid-template-columns: 1fr 320px 1fr;
+    }
+    
+    .exchange-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 响应式设计 - 平板屏幕 */
+@media (max-width: 900px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .exchange-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 响应式设计 - 手机屏幕 */
+@media (max-width: 600px) {
+    .exchange-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .receipt-container,
+    .receipt-container * {
+        visibility: visible;
+    }
+    .receipt-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border: none;
+        box-shadow: none;
+        width: 100%;
+        max-width: 100%;
+    }
+}
